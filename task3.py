@@ -1,29 +1,31 @@
 import os
 
+def read_file(file):
+    with open(file, encoding='utf-8') as f:
+        file_list = f.readlines()
+    return [name.strip() for name in file_list]
+
 def get_file(file_path):
-    name = os.path.basename(file_path)
-    
-    with open(file_path, encoding='utf-8') as f:
-        lines = f.readlines()
-        return [name, len(lines)] + [
-            f'Строка номер {index} файла номер {name.split('.')[0]}'
-            for index, line in enumerate(lines, 1)
-        ]
+    files_info = []
+    for file_name in file_path:
+        name = os.path.basename(file_name)
+        
+        with open(file_name, encoding='utf-8') as f:
+            lines = f.readlines()
+            files_info.append([name, len(lines), lines] )
 
-def write_in_file(file1, file2):
+    return sorted(files_info, key=lambda x: x[1])        
+
+
+def write_in_file(files_info):
     with open('sorted/final.txt', 'w', encoding='utf-8') as f:
-        if len(file1) > len(file2):
-            for text_data in [file2, file1]:
-                for t in text_data:
-                    f.write(str(t) + '\n')
-        else:
-            for text_data in [file1, file2]:
-                for t in text_data:
-                    f.write(str(t) + '\n')
+        for data in files_info:
+            file_name, line_name, lines = data
+            f.write(f"{file_name}\n{line_name}\n")
+            f.writelines(lines)
+            f.write("\n")
                     
-
-file1 = get_file('sorted/1.txt')
-file2 = get_file('sorted/2.txt')
-
-write_in_file(file1, file2)
+file_list = read_file('sorted/files.txt') # собираем информацию по файлам
+files_info = get_file(file_list) # формируем список 
+result = write_in_file(files_info)
 

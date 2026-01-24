@@ -4,7 +4,17 @@ def get_cook_book(file_name: str):
     with open(file_name, encoding='utf-8') as f:
         for line in f:
             name = line.strip()
-            count = int(f.readline().strip())
+
+            if not name:
+                continue
+
+            line_count = f.readline().strip()
+
+            # тут проверяем пуст и является числом 
+            if line_count and line_count.isdigit():
+                count = int(line_count)
+            else:
+                break
 
             cook_book[name] = []
 
@@ -16,7 +26,7 @@ def get_cook_book(file_name: str):
                     'quantity' : int(quantity),
                     'measure' : measure
                 })
-            f.readline()
+
 
     return cook_book
 
